@@ -1,5 +1,5 @@
 STUID = 2430202001
-STUNAME = 单笑涵
+STUNAME = 单笑涵大帅哥
 
 # DO NOT modify the following code!!!
 
