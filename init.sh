@@ -18,7 +18,7 @@ function init() {
   fi
 
   while [ ! -d $3 ]; do
-   git clone https://github.com/NJU-ProjectN/abstract-machine.git abstract-machine
+   git clone https://github.com/NJU-ProjectN/nemu.git nemu
   done
   log="$1 `cd $3 && git log --oneline --no-abbrev-commit -n1`"$'\n'
 
