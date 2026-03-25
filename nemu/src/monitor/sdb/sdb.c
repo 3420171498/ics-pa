@@ -55,7 +55,11 @@ static int cmd_q(char *args) {
 static int cmd_help(char *args);
 
 static int cmd_si(char *args){
+	char *arg = strtok(NULL, " ");
+	if(arg == NULL)
 	cpu_exec(1);
+	else 
+	cpu_exec((uint64_t)(*arg));
 	return 0;	
 }
 
