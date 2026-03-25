@@ -56,6 +56,7 @@ static int cmd_help(char *args);
 
 static int cmd_si(char *args){
 	char *arg = strtok(NULL, " ");
+	printf("arg=%c\n",*arg);
 	if(arg == NULL)
 	cpu_exec(1);
 	else 
