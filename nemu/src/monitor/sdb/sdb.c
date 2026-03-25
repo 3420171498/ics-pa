@@ -62,6 +62,11 @@ static int cmd_si(char *args){
 	return 0;	
 
 }
+static int cmd_info(char *args)
+{
+	printf("%d",cpu.gpr[1]);
+	return 0;
+}
 
 static struct {
   const char *name;
@@ -71,7 +76,8 @@ static struct {
   { "help", "Display information about all supported commands", cmd_help },
   { "c", "Continue the execution of the program", cmd_c },
   { "q", "Exit NEMU", cmd_q },
-  {"si","step n, n default 1",cmd_si}
+  {"si","step n, n default 1",cmd_si},
+  {"info","info r OR info w",cmd_info},
   /* TODO: Add more commands */
 
 };
