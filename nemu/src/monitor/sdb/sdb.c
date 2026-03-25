@@ -56,11 +56,12 @@ static int cmd_help(char *args);
 
 static int cmd_si(char *args){
 	printf("arg=%c\n",*args);
-	if(args == NULL)
+/*	if(args == NULL)
 	cpu_exec(1);
 	else 
 	cpu_exec((uint64_t)(*args));
-	return 0;	
+*/	return 0;	
+
 }
 
 static struct {
