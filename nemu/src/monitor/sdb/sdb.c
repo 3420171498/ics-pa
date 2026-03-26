@@ -18,6 +18,7 @@
 #include <readline/readline.h>
 #include <readline/history.h>
 #include "sdb.h"
+//#include "reg.h"
 
 static int is_batch_mode = false;
 
@@ -64,7 +65,7 @@ static int cmd_si(char *args){
 }
 static int cmd_info(char *args)
 {
-	printf("%d",cpu.gpr[1]);
+	isa_reg_display();	
 	return 0;
 }
 
