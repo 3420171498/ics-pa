@@ -65,7 +65,7 @@ static int cmd_si(char *args){
 }
 static int cmd_info(char *args)
 {
-	isa_reg_display(args);	
+	isa_reg_display(args);
 	return 0;
 }
 static int cmd_x(char* args){
@@ -74,7 +74,7 @@ static int cmd_x(char* args){
 		return 0;
 	}
 	 printf("%s\n",args);
-       	 char* n =strtok(NULL," ");
+       	 char* n =strtok(NULL, " ");
 	 printf("%s\n",n);
 
 //	 uint32_t n = 0;
