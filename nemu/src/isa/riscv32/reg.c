@@ -23,8 +23,18 @@ const char *regs[] = {
   "s8", "s9", "s10", "s11", "t3", "t4", "t5", "t6"
 };
 
-void isa_reg_display() {
-	printf("hello world\n");
+void isa_reg_display(char* args) {
+	if(args==NULL){
+	   printf("please write register name\n");
+	}
+	else{
+	  for(int i =0;i<32;++i){
+		if(!strcmp(args,regs[i])){
+		    printf("%s=%u",args,cpu.gpr[i]);
+		}
+	  }
+	  printf("wrong register name,please again");
+	}
 }
 
 word_t isa_reg_str2val(const char *s, bool *success) {
