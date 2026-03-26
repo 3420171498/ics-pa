@@ -31,6 +31,7 @@ void isa_reg_display(char* args) {
 	  for(int i =0;i<32;++i){
 		if(!strcmp(args,regs[i])){
 		    printf("%s=%u",args,cpu.gpr[i]);
+		    return;
 		}
 	  }
 	  printf("wrong register name,please again");
