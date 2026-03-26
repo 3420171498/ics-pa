@@ -74,7 +74,7 @@ static int cmd_x(char* args){
 		return 0;
 	}
 	 printf("%s\n",args);
-       	 char* n =strtok(NULL, " ");
+       	 char* n =strtok(NULL, "");
 	 printf("%s\n",n);
 
 //	 uint32_t n = 0;
