@@ -28,7 +28,7 @@ void isa_reg_display(char* args) {
 	   printf("please write register name\n");
 	}
 	else if(!strcmp(args,"pc")){
-	   printf("pc=%d\n",cpu.pc);
+	   printf("pc=%u\n",cpu.pc);
 	}
 	else{
 	  for(int i =0;i<32;++i){
