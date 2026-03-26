@@ -17,6 +17,7 @@
 #include <cpu/cpu.h>
 #include <readline/readline.h>
 #include <readline/history.h>
+#include "../../../include/memory/paddr.h"
 #include "sdb.h"
 //#include "reg.h"
 
@@ -73,25 +74,23 @@ static int cmd_x(char* args){
 		printf("write n and expr\n");
 		return 0;
 	}
-	 printf("%s\n",args);
-       	 char* arg1 =strtok(args," ");
-	 printf("%s\n",arg1);
+	 char* arg1 =strtok(args," ");
 	 char* arg2 =strtok(NULL," ");
-	 printf("%s\n",arg2);
 
-	 uint32_t n = 0;
-
-	if(args==NULL){
-		printf("please write expr\n");
+	if(arg1==NULL||arg2==NULL){
+		printf("wirte n and expr\n");
 		return 0;
 	}
-	uint32_t* address=0;
-	sscanf(args,"%x",address);
-	if(n!=0){
-	   for(;n>0;n--){
-		printf("%c ",*address);
-		address+=0x4;
-	   }
+	int n =atoi(arg1);
+	paddr_t addr = (paddr_t)strtol(arg2,NULL,16);
+	for(int i =0;i<n;i++){
+		printf(ANSI_FMT("%#08x:",ANSI_FG_CYAN),addr);
+		for(int j =0;j<4 && i<n;j++,i++){
+			uint32_t val = paddr_read(addr,4);
+			printf("%08x",val);
+			addr+=4;
+		}
+		printf("\n");
 	}
 	return 0;
 }
