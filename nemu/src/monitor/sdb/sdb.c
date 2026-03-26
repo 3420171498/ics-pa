@@ -68,7 +68,19 @@ static int cmd_info(char *args)
 	isa_reg_display(args);	
 	return 0;
 }
-
+static int cmd_x(char* args){
+	uint32_t n = (uint32_t)*args;
+	args  =strtok(NULL," ");
+	uint32_t* address=0;
+	sscanf(args,"%x",address);
+	if(n!=0){
+	   for(;n>0;n--){
+		printf("%c ",*address);
+		address+=0x4;
+	   }
+	}
+	return 0;
+}
 static struct {
   const char *name;
   const char *description;
@@ -79,6 +91,7 @@ static struct {
   { "q", "Exit NEMU", cmd_q },
   {"si","step n, n default 1",cmd_si},
   {"info","info r OR info w",cmd_info},
+  {"x","x N expr",cmd_x},
   /* TODO: Add more commands */
 
 };
