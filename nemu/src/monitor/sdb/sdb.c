@@ -74,7 +74,10 @@ static int cmd_x(char* args){
 		return 0;
 	}
 	uint32_t n = (uint32_t)*args;
-	args  =strtok(NULL," ");
+	printf("%s",args);
+	args=strtok(NULL," ");
+	 printf("%s",args);
+
 	if(args==NULL){
 		printf("please write expr\n");
 		return 0;
