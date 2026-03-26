@@ -69,8 +69,16 @@ static int cmd_info(char *args)
 	return 0;
 }
 static int cmd_x(char* args){
+	if(args==NULL){
+		printf("write n and expr\n");
+		return 0;
+	}
 	uint32_t n = (uint32_t)*args;
 	args  =strtok(NULL," ");
+	if(args==NULL){
+		printf("please write expr\n");
+		return 0;
+	}
 	uint32_t* address=0;
 	sscanf(args,"%x",address);
 	if(n!=0){
