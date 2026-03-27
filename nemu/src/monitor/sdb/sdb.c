@@ -20,12 +20,11 @@
 #include "../../../include/memory/paddr.h"
 #include "sdb.h"
 //#include "reg.h"
-
+#include <regex.h>
 static int is_batch_mode = false;
 
 void init_regex();
 void init_wp_pool();
-
 /* We use the `readline' library to provide more flexibility to read from stdin. */
 static char* rl_gets() {
   static char *line_read = NULL;
@@ -94,6 +93,11 @@ static int cmd_x(char* args){
 	}
 	return 0;
 }
+static int cmd_p(char* args){
+	bool success;
+	return expr(args,&success);
+
+}
 static struct {
   const char *name;
   const char *description;
@@ -105,6 +109,7 @@ static struct {
   {"si","step n, n default 1",cmd_si},
   {"info","info r OR info w",cmd_info},
   {"x","x N expr",cmd_x},
+  {"p","compute expr value",cmd_p},
   /* TODO: Add more commands */
 
 };
