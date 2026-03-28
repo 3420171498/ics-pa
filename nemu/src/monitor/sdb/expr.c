@@ -195,7 +195,7 @@ static int confirm_main_opreator(int p,int q){
 					if(tokens[j].type==')')
 						i=j;
 					else
-						TODO();
+					TODO();
 				}
                         }
                         else if(tokens[i].type=='+' || tokens[i].type=='-'){
@@ -208,8 +208,8 @@ static int confirm_main_opreator(int p,int q){
                                 for(int j = i;j<=q;++j){
                                         if(tokens[j].type==')')
                                                 i=j;
-                                        else
-                                                TODO();
+                                       else
+                                               TODO();
                                 	}
                         	}
 				else if(tokens[i].type=='*' || tokens[i].type=='/'){
@@ -246,9 +246,10 @@ word_t eval(int p,int q){
 				return val1/val2;
 			default:
 				assert(0);
-		}
+		
 	}
 
+}
 }
 word_t expr(char *e, bool *success) {
   if (!make_token(e)) {
@@ -259,9 +260,8 @@ word_t expr(char *e, bool *success) {
 		printf("tokens[%d].str=%s\n",i,tokens[i].str);
   }*/
   return eval(0,nr_token-1);
+}
 
   /* TODO: Insert codes to evaluate the expression. */
 //  TODO();
 
-  return 0;
-}
