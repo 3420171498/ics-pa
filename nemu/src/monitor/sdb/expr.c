@@ -179,8 +179,55 @@ static bool make_token(char *e) {
 
   return true;
 }
+static bool check_parenthesis(int p,int q){
+	if(tokens[p].type == '(' && tokens[q].type==')')
+		return true;
+	else 
+		return false;
+}
+word_t eval(int p,int q){
+	if(p>q){
+		printf("bad expression please check again\n");
+		exit(-1);
+	}
+	else if(p == q){
+		return atoi(tokens[p].str);
+	}
+	else if(check_parenthesis(p,q)==true){
+		return eval(p+1,q-1);
+	}
+	else{
+		//确定主运算符
+		int option=-1;
+		for(int i = p;i<=q;++i){
+			if(tokens[i].type=='+' || tokens[i].type=='-'){
+				option=i;
+			}
+		}
+		if(option==-1){
+			for(int i = p;i<=q;++i){
+                        	if(tokens[i].type=='*' || tokens[i].type=='/'){
+                               		 option=i;
+                       	      		}
+               		}
+		}
+		int val1=eval(p,option-1);
+		int val2=eval(option+1,q);
+		switch(tokens[option].type){
+			case '+':
+				return val1+val2;
+			case '-':
+				return val1-val2;
+			case '*':
+				return val1*val2;
+			case '/':
+				return val1/val2;
+			default:
+				assert(0);
+		}
+	}
 
-
+}
 word_t expr(char *e, bool *success) {
   if (!make_token(e)) {
     *success = false;
@@ -189,6 +236,7 @@ word_t expr(char *e, bool *success) {
   for(int i = 0;i<32;++i){
 		printf("tokens[%d].str=%s\n",i,tokens[i].str);
   }
+  return eval(0,nr_token);
 
   /* TODO: Insert codes to evaluate the expression. */
 //  TODO();
