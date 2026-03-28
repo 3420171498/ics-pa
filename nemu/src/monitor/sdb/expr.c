@@ -182,10 +182,22 @@ static bool make_token(char *e) {
   return true;
 }
 static bool check_parenthesis(int p,int q){
-	if(tokens[p].type == '(' && tokens[q].type==')')
-		return true;
-	else 
-		return false;
+	/*"(2 - 1)"             // true
+"(4 + 3 * (2 - 1))"   // true
+"4 + 3 * (2 - 1)"     // false, the whole expression is not surrounded by a matched
+                      // pair of parentheses
+"(4 + 3)) * ((2 - 1)" // false, bad expression
+"(4 + 3) * (2 - 1)"   // false, the leftmost '(' and the rightmost ')' are not matched
+		      // */
+	if(tokens[p].type=='('){
+		for(int i =p;i<=q;++i){
+		     if(tokens[i].type==')'){
+		     	 if(i==q)return true;
+			 else return false;
+		     }
+		}
+	}
+	return false;	
 }
 static int confirm_main_opreator(int p,int q){
 	int option = -1;
