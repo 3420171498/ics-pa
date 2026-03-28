@@ -181,7 +181,7 @@ static bool make_token(char *e) {
 
   return true;
 }
-static bool check_parenthesis(int p,int q){
+static int check_parenthesis(int p,int q){
 	/*"(2 - 1)"             // true
 "(4 + 3 * (2 - 1))"   // true
 "4 + 3 * (2 - 1)"     // false, the whole expression is not surrounded by a matched
@@ -189,17 +189,17 @@ static bool check_parenthesis(int p,int q){
 "(4 + 3)) * ((2 - 1)" // false, bad expression
 "(4 + 3) * (2 - 1)"   // false, the leftmost '(' and the rightmost ')' are not matched
 		      // */
-	if((tokens[p].type!='(')||(tokens[q].type!=')')){
+/*	if((tokens[p].type!='(')||(tokens[q].type!=')')){
 		return 0;
-	}
+	}*/
 	int balance = 0;
 	for(int i = p+1;i<p;++i){
 		 if(tokens[i].type==')')balance--;
-		 if(balance<0)return false;
+		 if(balance<0)return 0;
 		 if(tokens[i].type=='(')balance++;
 	}
-	if(!balance)return true;
-	return false;
+	if(!balance)return 1;
+	return 0;
 }
 static int confirm_main_opreator(int p,int q){
 	int option = -1;
