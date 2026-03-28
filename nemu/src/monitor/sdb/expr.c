@@ -41,6 +41,8 @@ static struct rule {
   {"\\-",'-'},
   {"\\*",'*'},
   {"\\/",'/'},
+  {"\\(",'('},
+  {"\\)",')'},
   {"==", TK_EQ},        // equal
   {"[0-9]",TK_NUMBER},
 };
@@ -147,7 +149,16 @@ static bool make_token(char *e) {
 			tokens[nr_token].type='/';
                         add_symbol(substr_start);
                         break;
-	 	case TK_NUMBER:
+		case '{':
+			tokens[nr_token].type='/';
+                        add_symbol(substr_start);
+                        break;
+
+		case ')':
+			tokens[nr_token].type='/';
+                        add_symbol(substr_start);
+                        break;	
+		case TK_NUMBER:
 			tokens[nr_token].type=TK_NUMBER;
 			add_number(substr_start);
 			break;
