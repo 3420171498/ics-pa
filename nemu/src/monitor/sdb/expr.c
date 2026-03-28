@@ -95,6 +95,8 @@ static int add_number(char* substr){
                         break;
                 }
         }
+	if(*(substr+1)<'0'||*(substr+1)>'9')
+		nr_token++;
         return 0;
 
 }
