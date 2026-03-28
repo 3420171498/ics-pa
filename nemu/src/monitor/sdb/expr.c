@@ -112,7 +112,7 @@ static bool make_token(char *e) {
 
   nr_token = 0;
   for(int i =0;i<32;++i){
-  	tokens[i].str[0]='\0';
+  	memset(tokens[i].str,0,sizeof(tokens[i].str));
   }
   while (e[position] != '\0') {
     /* Try all rules one by one. */
