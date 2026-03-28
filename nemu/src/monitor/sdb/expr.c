@@ -194,7 +194,7 @@ static int check_parenthesis(int p,int q){
 	}
 	int balance = 0;
 	int i;
-	for(i = p;i<q;++i){
+	for(i = p+1;i<q;++i){
 		 if(tokens[i].type==')')balance--;
 		 if(balance<0)return 0;
 		 if(tokens[i].type=='(')balance++;
