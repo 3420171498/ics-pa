@@ -95,7 +95,9 @@ static int cmd_x(char* args){
 }
 static int cmd_p(char* args){
 	bool success;
-	return expr(args,&success);
+       int ret =  expr(args,&success);
+       printf("%d\n",ret);
+       return 0;
 
 }
 static struct {
