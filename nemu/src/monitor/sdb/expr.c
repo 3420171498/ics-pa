@@ -37,7 +37,10 @@ static struct rule {
    */
 
   {" +", TK_NOTYPE},    // spaces
-  {"\\+", '+'},         // plus
+  {"\\+", '+'},  // plus
+  {"\\-",'-'},
+  {"\\*",'*'},
+  {"\\/",'/'},
   {"==", TK_EQ},        // equal
   {"[0-9]",TK_NUMBER},
 };
@@ -73,7 +76,7 @@ static int nr_token __attribute__((used))  = 0;
 static int add_symbol(char* substr){
 	if(nr_token==31)
 		return 0;
-	tokens[nr_token].type='+';
+//	tokens[nr_token].type='+';
 	int i;
         for(i = 0;i<32;++i){
 		if(tokens[nr_token].str[i]=='\0'){
@@ -87,7 +90,7 @@ static int add_symbol(char* substr){
 static int add_number(char* substr){
 	if(nr_token==31)
                 return 0;
-        tokens[nr_token].type=TK_NUMBER;
+  //      tokens[nr_token].type=TK_NUMBER;
         int i;
         for(i = 0;i<32;++i){
                 if(tokens[nr_token].str[i]=='\0'){
@@ -128,10 +131,24 @@ static bool make_token(char *e) {
 		case TK_NOTYPE:
 			break;
 		case '+':{
+		        tokens[nr_token].type='+';
 		        add_symbol(substr_start);
 			break;
 		}
+	        case '-':
+			tokens[nr_token].type='-';
+                        add_symbol(substr_start);
+                        break;
+	        case '*':
+			 tokens[nr_token].type='*';
+                        add_symbol(substr_start);
+                        break;
+	        case '/':
+			tokens[nr_token].type='/';
+                        add_symbol(substr_start);
+                        break;
 	 	case TK_NUMBER:
+			tokens[nr_token].type=TK_NUMBER;
 			add_number(substr_start);
 			break;
 
