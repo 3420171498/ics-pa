@@ -149,7 +149,7 @@ static bool make_token(char *e) {
 			tokens[nr_token].type='/';
                         add_symbol(substr_start);
                         break;
-		case '{':
+		case '(':
 			tokens[nr_token].type='(';
                         add_symbol(substr_start);
                         break;
