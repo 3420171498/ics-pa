@@ -207,9 +207,11 @@ static int confirm_main_opreator(int p,int q){
 	 for(int i = p;i<=q;++i){
                         if(tokens[i].type=='('){
 				for(int j = i;j<=q;++j){
-					if(tokens[j].type==')')
+					if(tokens[j].type==')'){
 						i=j;
-				//	else
+						break;
+					}
+					//	else
 				//	TODO();
 				}
                         }
@@ -221,8 +223,10 @@ static int confirm_main_opreator(int p,int q){
                         for(int i = p;i<=q;++i){
 				if(tokens[i].type=='('){
                                 for(int j = i;j<=q;++j){
-                                        if(tokens[j].type==')')
+                                        if(tokens[j].type==')'){
                                                 i=j;
+						break;
+					}
                                       // else
                                         //       TODO();
                                 	}
