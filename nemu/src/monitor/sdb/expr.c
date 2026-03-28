@@ -194,8 +194,8 @@ static int confirm_main_opreator(int p,int q){
 				for(int j = i;j<=q;++j){
 					if(tokens[j].type==')')
 						i=j;
-					else
-					TODO();
+				//	else
+				//	TODO();
 				}
                         }
                         else if(tokens[i].type=='+' || tokens[i].type=='-'){
@@ -208,8 +208,8 @@ static int confirm_main_opreator(int p,int q){
                                 for(int j = i;j<=q;++j){
                                         if(tokens[j].type==')')
                                                 i=j;
-                                       else
-                                               TODO();
+                                      // else
+                                        //       TODO();
                                 	}
                         	}
 				else if(tokens[i].type=='*' || tokens[i].type=='/'){
