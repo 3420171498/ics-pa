@@ -189,15 +189,16 @@ static bool check_parenthesis(int p,int q){
 "(4 + 3)) * ((2 - 1)" // false, bad expression
 "(4 + 3) * (2 - 1)"   // false, the leftmost '(' and the rightmost ')' are not matched
 		      // */
-	if(tokens[p].type=='('){
-		for(int i =p;i<=q;++i){
-		     if(tokens[i].type==')'){
-		     	 if(i==q)return true;
-			 else return false;
-		     }
-		}
+	if(tokens[p].type!='('||tokens[q].type!=')'){
+		return false;
 	}
-	return false;	
+	int balance = 0;
+	for(int i = p+1;i<=p-1;++i){
+		if(tokens[i].type=='(')balance++;
+		else if(tokens[i].type==')')balance--;
+	}
+	if(!balance)return true;
+	return false;
 }
 static int confirm_main_opreator(int p,int q){
 	int option = -1;
