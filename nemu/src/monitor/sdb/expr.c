@@ -150,12 +150,12 @@ static bool make_token(char *e) {
                         add_symbol(substr_start);
                         break;
 		case '{':
-			tokens[nr_token].type='/';
+			tokens[nr_token].type='(';
                         add_symbol(substr_start);
                         break;
 
 		case ')':
-			tokens[nr_token].type='/';
+			tokens[nr_token].type=')';
                         add_symbol(substr_start);
                         break;	
 		case TK_NUMBER:
