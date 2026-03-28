@@ -70,8 +70,16 @@ typedef struct token {
 
 static Token tokens[32] __attribute__((used)) = {};
 static int nr_token __attribute__((used))  = 0;
-static int add(){
-	printf("add()\n");
+static int add_symbol(char* substr){
+	tokens[nr_token].type='+';
+	int i;
+        for(i = 0;i<32;++i){
+		if(tokens[nr_token].str[i]=='\0'){
+			tokens[nr_token].str[i]=*substr;
+		}
+	}
+	printf("%s\n",tokens[nr_token].str);
+	++nr_token;
 	return 0;
 }
 static bool make_token(char *e) {
@@ -99,7 +107,13 @@ static bool make_token(char *e) {
          */
 
         switch (rules[i].token_type) {
-          default: add();
+		case TK_NOTYPE:
+			break;
+		case '+':{
+		        add_symbol(substr_start);
+		}
+          default: //添加到token数组
+		   break;
         }
 
         break;
