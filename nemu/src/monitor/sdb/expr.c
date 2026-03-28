@@ -190,7 +190,7 @@ static bool check_parenthesis(int p,int q){
 "(4 + 3) * (2 - 1)"   // false, the leftmost '(' and the rightmost ')' are not matched
 		      // */
 	if((tokens[p].type!='(')||(tokens[q].type!=')')){
-		return false;
+		return 0;
 	}
 	int balance = 0;
 	for(int i = p+1;i<p;++i){
