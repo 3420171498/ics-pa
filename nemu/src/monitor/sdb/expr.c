@@ -193,7 +193,7 @@ static bool check_parenthesis(int p,int q){
 		return false;
 	}
 	int balance = 0;
-	for(int i = p+1;i<=p-1;++i){
+	for(int i = p+1;i<p;++i){
 		if(tokens[i].type=='(')balance++;
 		else if(tokens[i].type==')')balance--;
 	}
