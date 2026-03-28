@@ -71,17 +71,32 @@ typedef struct token {
 static Token tokens[32] __attribute__((used)) = {};
 static int nr_token __attribute__((used))  = 0;
 static int add_symbol(char* substr){
+	if(nr_token==31)
+		return 0;
 	tokens[nr_token].type='+';
 	int i;
         for(i = 0;i<32;++i){
 		if(tokens[nr_token].str[i]=='\0'){
 			tokens[nr_token].str[i]=*substr;
-			break;
+			nr_token++;
+			return 0;
 		}
 	}
-	printf("%s\n",tokens[nr_token].str);
-	++nr_token;
 	return 0;
+}
+static int add_number(char* substr){
+	if(nr_token==31)
+                return 0;
+        tokens[nr_token].type=TK_NUMBER;
+        int i;
+        for(i = 0;i<32;++i){
+                if(tokens[nr_token].str[i]=='\0'){
+                        tokens[nr_token].str[i]=*substr;
+                        break;
+                }
+        }
+        return 0;
+
 }
 static bool make_token(char *e) {
   int position = 0;
@@ -112,7 +127,12 @@ static bool make_token(char *e) {
 			break;
 		case '+':{
 		        add_symbol(substr_start);
+			break;
 		}
+	 	case TK_NUMBER:
+			add_number(substr_start);
+			break;
+
           default: //添加到token数组
 		   break;
         }
@@ -135,6 +155,9 @@ word_t expr(char *e, bool *success) {
   if (!make_token(e)) {
     *success = false;
     return 0;
+  }
+  for(int i = 0;i<32;++i){
+		printf("tokens[%d].str=%s\n",i,tokens[i].str);
   }
 
   /* TODO: Insert codes to evaluate the expression. */
