@@ -187,6 +187,38 @@ static bool check_parenthesis(int p,int q){
 	else 
 		return false;
 }
+static int confirm_main_opreator(int p,int q){
+	int option = -1;
+	 for(int i = p;i<=q;++i){
+                        if(tokens[i].type=='('){
+				for(int j = i;j<=q;++j){
+					if(tokens[j].type==')')
+						i=j;
+					else
+						TODO();
+				}
+                        }
+                        else if(tokens[i].type=='+' || tokens[i].type=='-'){
+                                option=i;
+                        }
+                }
+                if(option==-1){
+                        for(int i = p;i<=q;++i){
+				if(tokens[i].type=='('){
+                                for(int j = i;j<=q;++j){
+                                        if(tokens[j].type==')')
+                                                i=j;
+                                        else
+                                                TODO();
+                                	}
+                        	}
+				else if(tokens[i].type=='*' || tokens[i].type=='/'){
+                                         option=i;
+                                }
+                        }
+                }
+		return option;
+}
 word_t eval(int p,int q){
 	if(p>q){
 		printf("bad expression please check again\n");
@@ -200,19 +232,7 @@ word_t eval(int p,int q){
 	}
 	else{
 		//确定主运算符
-		int option=-1;
-		for(int i = p;i<=q;++i){
-			if(tokens[i].type=='+' || tokens[i].type=='-'){
-				option=i;
-			}
-		}
-		if(option==-1){
-			for(int i = p;i<=q;++i){
-                        	if(tokens[i].type=='*' || tokens[i].type=='/'){
-                               		 option=i;
-                       	      		}
-               		}
-		}
+		int option= confirm_main_opreator(p,q);
 		int val1=eval(p,option-1);
 		int val2=eval(option+1,q);
 		switch(tokens[option].type){
