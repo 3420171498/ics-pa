@@ -76,6 +76,7 @@ static int add_symbol(char* substr){
         for(i = 0;i<32;++i){
 		if(tokens[nr_token].str[i]=='\0'){
 			tokens[nr_token].str[i]=*substr;
+			break;
 		}
 	}
 	printf("%s\n",tokens[nr_token].str);
