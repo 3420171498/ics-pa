@@ -252,6 +252,9 @@ word_t eval(int p,int q){
 	else{
 		//确定主运算符
 		int option= confirm_main_opreator(p,q);
+		if(option == -1){
+			//bad expression...
+		}
 		int val1=eval(p,option-1);
 		int val2=eval(option+1,q);
 		switch(tokens[option].type){
