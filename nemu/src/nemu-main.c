@@ -33,14 +33,19 @@ int main(int argc, char *argv[]) {
   assert(fp!=NULL);
   char line[1024];
   bool success = false;
+  int i = 0;
   while(fgets(line,sizeof(line),fp)!=NULL){
-	char* expr_ch = strtok(line," ");
-	expr_ch = strtok(NULL," ");
+	++i;
+	char* input_ret = strtok(line," ");
+        char* expr_str = strtok(NULL," ");
 	int i = 0;
-	while(expr_ch[i]!='\0')i++;
-       expr_ch[i-1]='\0';	
-	printf("%s",expr_ch);
-	printf("%d\n",expr(expr_ch,&success));
+	while(expr_str[i]!='\0')i++;
+        expr_str[i-1]='\0';
+	int num = atoi(input_ret);	
+	int expr_ret = expr(expr_str,&success);
+	if(num == expr_ret){
+		printf("true 第%d\n",i);
+	}
 	
   }
   /* Start engine. */
