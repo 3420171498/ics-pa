@@ -44,7 +44,7 @@ int main(int argc, char *argv[]) {
 	uint32_t num = atoi(input_ret);	
 	uint32_t expr_ret = expr(expr_str,&success);
 	if(num == expr_ret){
-		printf("true num=%u expr_ret=%u  第%d\n",expr_ret,num,i);
+		printf("expr=%s   num=%u expr_ret=%u  第%d\n",expr_str,expr_ret,num,i);
 	}
 	
   }
