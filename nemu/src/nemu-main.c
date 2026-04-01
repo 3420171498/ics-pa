@@ -36,6 +36,7 @@ int main(int argc, char *argv[]) {
   while(fgets(line,sizeof(line),fp)!=NULL){
 	char* expr_ch = strtok(line," ");
 	expr_ch = strtok(NULL," ");
+	expr_ch[strcspn(line, "\r\n")] = 0;
 	expr(expr_ch,&success);
 	
   }
