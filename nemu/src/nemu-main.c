@@ -14,11 +14,13 @@
 ***************************************************************************************/
 
 #include <common.h>
+#include <regex.h>
 
 void init_monitor(int, char *[]);
 void am_init_monitor();
 void engine_start();
 int is_exit_status_bad();
+word_t expr(char *e, bool *success);
 
 int main(int argc, char *argv[]) {
   /* Initialize the monitor. */
@@ -30,10 +32,12 @@ int main(int argc, char *argv[]) {
   FILE* fp = fopen("./src/input","r");
   assert(fp!=NULL);
   char line[1024];
+  bool success = false;
   while(fgets(line,sizeof(line),fp)!=NULL){
-	char* expr = strtok(line," ");
-	expr = strtok(NULL," ");
-	printf("%s\n",expr);
+	char* expr_ch = strtok(line," ");
+	expr_ch = strtok(NULL," ");
+	expr(expr_ch,&success);
+	
   }
   /* Start engine. */
 //  engine_start();
