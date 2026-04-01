@@ -44,7 +44,7 @@ int main(int argc, char *argv[]) {
 	int num = atoi(input_ret);	
 	int expr_ret = expr(expr_str,&success);
 	if(num == expr_ret){
-		printf("true ret=%d  第%d\n",expr_ret,i);
+		printf("true num=%d expr_ret=%d  第%d\n",expr_ret,num,i);
 	}
 	
   }
