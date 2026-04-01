@@ -27,7 +27,7 @@ int main(int argc, char *argv[]) {
 #else
   init_monitor(argc, argv);
 #endif
-  FILE* fp = fopen("./input","r");
+  FILE* fp = fopen("./src/input","r");
   assert(fp!=NULL);
   char line[1024];
   while(fgets(line,sizeof(line),fp)!=NULL){
