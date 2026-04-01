@@ -41,10 +41,10 @@ int main(int argc, char *argv[]) {
 	int i = 0;
 	while(expr_str[i]!='\0')i++;
         expr_str[i-1]='\0';
-	int num = atoi(input_ret);	
-	int expr_ret = expr(expr_str,&success);
+	uint32_t num = atoi(input_ret);	
+	uint32_t expr_ret = expr(expr_str,&success);
 	if(num == expr_ret){
-		printf("true num=%d expr_ret=%d  第%d\n",expr_ret,num,i);
+		printf("true num=%u expr_ret=%u  第%d\n",expr_ret,num,i);
 	}
 	
   }
