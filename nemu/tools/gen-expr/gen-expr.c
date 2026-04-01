@@ -21,7 +21,7 @@
 #include <string.h>
 
 // this should be enough
-#define MAX_DEPTH 3
+#define MAX_DEPTH 10
 static char buf[65536] = {};
 static uint32_t nbuf = 0;
 static char code_buf[65536 + 128] = {}; // a little larger than `buf`
