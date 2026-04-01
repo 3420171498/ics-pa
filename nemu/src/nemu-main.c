@@ -32,6 +32,7 @@ int main(int argc, char *argv[]) {
   char line[1024];
   while(fgets(line,sizeof(line),fp)!=NULL){
 	char* expr = strtok(line," ");
+	expr = strtok(NULL," ");
 	printf("%s\n",expr);
   }
   /* Start engine. */
