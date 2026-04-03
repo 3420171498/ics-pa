@@ -232,11 +232,9 @@ static int confirm_main_opreator(int p,int q){
                                 for(int j = i;j<=q;++j){
 					if(tokens[j].type=='('){
 						balance++;
-						continue;
 					}
 				        else if(tokens[j].type==')'){
 						balance--;
-						continue;
 					}
 					if(balance == 0){
 						i = j;
