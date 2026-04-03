@@ -111,7 +111,7 @@ static bool make_token(char *e) {
   regmatch_t pmatch;
 
   nr_token = 0;
-  for(int i =0;i<32;++i){
+  for(int i =0;i<MAX_TOKEN;++i){
   	memset(tokens[i].str,0,sizeof(tokens[i].str));
   }
   while (e[position] != '\0') {
