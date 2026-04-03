@@ -210,6 +210,7 @@ static int confirm_main_opreator(int p,int q){
 					if(tokens[j].type==')'){
 						i = j;
 					}
+					else if(tokens[j].type=='+' || tokens[j].type=='-')option=j;
 					//	else
 				//	TODO();
 				}
@@ -225,6 +226,7 @@ static int confirm_main_opreator(int p,int q){
                                         if(tokens[j].type==')'){
                                                 i=j;
 					}
+					else if(tokens[j].type=='*' || tokens[j].type=='/')option=j;
                                       // else
                                         //       TODO();
                                 	}
