@@ -95,8 +95,8 @@ static int cmd_x(char* args){
 }
 static int cmd_p(char* args){
 	bool success;
-       int ret =  expr(args,&success);
-       printf("%d\n",ret);
+       uint32_t ret =  expr(args,&success);
+       printf("%u\n",ret);
        return 0;
 
 }
