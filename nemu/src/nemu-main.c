@@ -32,7 +32,7 @@ int main(int argc, char *argv[]) {
  
   FILE* fp = fopen("./src/input","r");
   assert(fp!=NULL);
-  char line[1024];
+  char line[10240];
   bool success = false;
   int number = 0;
   while(fgets(line,sizeof(line),fp)!=NULL){
