@@ -34,9 +34,9 @@ int main(int argc, char *argv[]) {
   assert(fp!=NULL);
   char line[1024];
   bool success = false;
-  int i = 0;
+  int number = 0;
   while(fgets(line,sizeof(line),fp)!=NULL){
-	++i;
+	number++;
 	char* input_ret = strtok(line," ");
         char* expr_str = strtok(NULL," ");
 	int i = 0;
@@ -44,7 +44,8 @@ int main(int argc, char *argv[]) {
         expr_str[i-1]='\0';
 	uint32_t num = atoi(input_ret);	
 	uint32_t expr_ret = expr(expr_str,&success);
-		printf("expr=%s   num=%u expr_ret=%u  第%d\n",expr_str,expr_ret,num,i);
+	if(num==expr_ret)
+		printf("expr=%s   num=%u expr_ret=%u  第%d\n",expr_str,expr_ret,num,num);
 	
   }
   /* Start engine. */
