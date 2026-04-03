@@ -204,17 +204,22 @@ static int check_parenthesis(int p,int q){
 }
 static int confirm_main_opreator(int p,int q){
 	int option = -1;
+	int balance = 0;
 	 for(int i = p;i<=q;++i){
                         if(tokens[i].type=='('){
 				for(int j = i;j<=q;++j){
-					if(tokens[j].type==')'){
-						i = j;
+					if(tokens[j].type=='('){
+						balance++;
 					}
+				        else if(tokens[j].type==')'){
+						balance--;
+					}
+					if(balance == 0)break;
 				//	TODO();
 				//	(2)/1*7-8+(3-9-7-7)
 				}
                         }
-                        else if(tokens[i].type=='+' || tokens[i].type=='-'){
+                        if(tokens[i].type=='+' || tokens[i].type=='-'){
                                 option=i;
                         }
                 }
