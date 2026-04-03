@@ -72,11 +72,11 @@ typedef struct token {
   int type;
   char str[32];
 } Token;
-
-static Token tokens[1024] __attribute__((used)) = {};
+#define MAX_TOKEN 1024
+static Token tokens[MAX_TOKEN] __attribute__((used)) = {};
 static int nr_token __attribute__((used))  = 0;
 static int add_symbol(char* substr){
-	if(nr_token==31)
+	if(nr_token==MAX_TOKEN)
 		return 0;
 //	tokens[nr_token].type='+';
 	int i;
@@ -90,7 +90,7 @@ static int add_symbol(char* substr){
 	return 0;
 }
 static int add_number(char* substr){
-	if(nr_token==31)
+	if(nr_token==MAX_TOKEN)
                 return 0;
   //      tokens[nr_token].type=TK_NUMBER;
         int i;
