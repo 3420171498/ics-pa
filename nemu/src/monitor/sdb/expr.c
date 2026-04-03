@@ -72,7 +72,7 @@ typedef struct token {
   int type;
   char str[32];
 } Token;
-#define MAX_TOKEN 1024
+#define MAX_TOKEN 10240
 static Token tokens[MAX_TOKEN] __attribute__((used)) = {};
 static int nr_token __attribute__((used))  = 0;
 static int add_symbol(char* substr){
