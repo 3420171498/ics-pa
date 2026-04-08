@@ -263,7 +263,7 @@ word_t eval(int p,int q){
 		exit(-1);
 	}
 	else if(p == q){
-		return atoi(tokens[p].str);
+		return strtol(tokens[p].str,NULL,0);
 	}
 	else if(check_parenthesis(p,q)==true){
 		return eval(p+1,q-1);
@@ -300,6 +300,7 @@ word_t expr(char *e, bool *success) {
 /*  for(int i = 0;i<32;++i){
 		printf("tokens[%d].str=%s\n",i,tokens[i].str);
   }*/
+
   return eval(0,nr_token-1);
 }
 
