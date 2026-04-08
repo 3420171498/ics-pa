@@ -131,7 +131,7 @@ static void add_letter(char* substr){
 	uint32_t ret = isa_reg_str2val(tokens[nr_token].str,&success);
 	printf("isa ret = %u\n reg=%s",ret,tokens[nr_token].str);
 	char str[32];
-	snprintf(str,sizeof(str),"%d",ret);
+	snprintf(str,sizeof(str),"%u",ret);
 	add_number(str);
 }
 static bool make_token(char *e) {
