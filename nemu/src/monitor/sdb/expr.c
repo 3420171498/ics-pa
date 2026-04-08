@@ -100,20 +100,21 @@ static int add_number(char* substr){
                 return 0;
   //      tokens[nr_token].type=TK_NUMBER;
         int i = 0;
+/*
 	while((*substr>='0' && *substr<='9')|| *substr=='x' || *substr=='X'){
 		tokens[nr_token].str[i] = *substr;
 		++i;
 		++substr;
-	}
-	/*
+	}*/
+	
         for(i = 0;i<32;++i){
                 if(tokens[nr_token].str[i]=='\0'){
                         tokens[nr_token].str[i]=*substr;
                         break;
                 }
         }
-//	if((*(substr+1)<'0'||*(substr+1)>'9')&&*(substr+1)!='x' && *(substr+1)!='X')
-*/		nr_token++;
+	if((*(substr+1)<'0'||*(substr+1)>'9')&&*(substr+1)!='x' && *(substr+1)!='X')
+		nr_token++;
         return 0;
 
 }
