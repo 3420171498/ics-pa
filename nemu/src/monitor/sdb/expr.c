@@ -249,6 +249,7 @@ static int check_parenthesis(int p,int q){
 static int confirm_main_opreator(int p,int q){
 	int option = -1;
 	int balance = 0;
+
 	 for(int i = p;i<=q;++i){
                         if(tokens[i].type=='('){
 				for(int j = i;j<=q;++j){
@@ -269,7 +270,10 @@ static int confirm_main_opreator(int p,int q){
 			else if(tokens[i].type=='+' || tokens[i].type=='-'){
                                 option=i;
                         }
-                }
+			else if(tokens[i].type=='*' || tokens[i].type=='/'){
+				option=i;
+			}
+                }/*
                 if(option==-1){
                         for(int i = p;i<=q;++i){
 				if(tokens[i].type=='('){
@@ -292,7 +296,7 @@ static int confirm_main_opreator(int p,int q){
                                          option=i;
                                 }
                         }
-                }
+                }*/
 		return option;
 }
 void getreg_value(int p){
@@ -340,6 +344,8 @@ word_t eval(int p,int q){
 				return val1*val2;
 			case '/':
 				return val1/val2;
+			case TK_EQ:
+				return val1==val2;
 			default:
 				assert(0);
 		
