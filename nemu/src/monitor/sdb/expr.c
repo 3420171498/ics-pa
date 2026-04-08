@@ -120,6 +120,7 @@ static int add_number(char* substr){
 }
 static void add_letter(char* substr){
 	int i = 0;
+	printf("%s\n",substr);
 	while((*substr >='a' && *substr<='z') ||( *substr>='A' && *substr<='Z'))
 	{
 		tokens[nr_token].str[i] = *substr;
