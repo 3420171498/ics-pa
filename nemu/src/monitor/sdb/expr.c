@@ -204,7 +204,9 @@ static bool make_token(char *e) {
 			add_letter(substr_start);
 			break;
 		case TK_EQ:
-			printf("tk-eq\n");
+			tokens[nr_token].type=TK_EQ;
+			tokens[nr_token].str[0]=*substr_start;
+			tokens[nr_token].str[1]=*substr_start;
 			break;
 
           default: //添加到token数组
