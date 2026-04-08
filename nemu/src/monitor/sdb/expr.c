@@ -204,7 +204,9 @@ static bool make_token(char *e) {
 			add_letter(substr_start);
 			break;
 		case TK_EQ:
-			tokens[nr_token].type=TK_EQ;
+		case TK_NEQ:
+		case TK_AND:
+			tokens[nr_token].type=rules[i].token_type;
 			tokens[nr_token].str[0]=*substr_start;
 			tokens[nr_token++].str[1]=*substr_start;
 			break;
