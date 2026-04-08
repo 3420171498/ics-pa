@@ -22,7 +22,8 @@
 
 enum {
   TK_NOTYPE = 256, TK_EQ,
-  TK_NUMBER
+  TK_NUMBER,
+  TK_HEX
   /* TODO: Add more token types */
 
 };
@@ -45,6 +46,7 @@ static struct rule {
   {"\\)",')'},
   {"==", TK_EQ},        // equal
   {"[0-9]",TK_NUMBER},
+  {"[xX]",TK_HEX},	
 };
 
 #define NR_REGEX ARRLEN(rules)
@@ -100,7 +102,7 @@ static int add_number(char* substr){
                         break;
                 }
         }
-	if(*(substr+1)<'0'||*(substr+1)>'9')
+	if((*(substr+1)<'0'||*(substr+1)>'9')&&*(substr+1)!='x' && *(substr+1)!='X')
 		nr_token++;
         return 0;
 
@@ -121,8 +123,8 @@ static bool make_token(char *e) {
         char *substr_start = e + position;
         int substr_len = pmatch.rm_eo;
 
-//        Log("match rules[%d] = \"%s\" at position %d with len %d: %.*s",
-  //          i, rules[i].regex, position, substr_len, substr_len, substr_start);
+        Log("match rules[%d] = \"%s\" at position %d with len %d: %.*s",
+            i, rules[i].regex, position, substr_len, substr_len, substr_start);
 
         position += substr_len;
 //	printf("position=%d\n",position);
@@ -162,6 +164,10 @@ static bool make_token(char *e) {
                         break;	
 		case TK_NUMBER:
 			tokens[nr_token].type=TK_NUMBER;
+			add_number(substr_start);
+			break;
+		case TK_HEX:
+			tokens[nr_token].type=TK_HEX;
 			add_number(substr_start);
 			break;
 
@@ -282,9 +288,9 @@ word_t eval(int p,int q){
 			default:
 				assert(0);
 		
-	}
+	 	}
 
-}
+    	   }	 
 }
 word_t expr(char *e, bool *success) {
   if (!make_token(e)) {

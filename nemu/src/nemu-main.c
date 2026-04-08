@@ -29,7 +29,7 @@ int main(int argc, char *argv[]) {
 #else
   init_monitor(argc, argv);
 #endif
- 
+/* 
   FILE* fp = fopen("./src/input","r");
   assert(fp!=NULL);
   char line[10240];
@@ -47,9 +47,9 @@ int main(int argc, char *argv[]) {
 	if(num!=expr_ret)
 		printf("expr=%s   num=%u expr_ret=%u  第%d\n",expr_str,num,expr_ret,number);
 	
-  }
+  }*/
   /* Start engine. */
-//   engine_start();
+   engine_start();
 
   return is_exit_status_bad();
 }
