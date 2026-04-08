@@ -269,7 +269,7 @@ static int confirm_main_opreator(int p,int q){
                                 //      (2)/1*7-8+(3-9-7-7)
                                 }
                         }
-                        else if(tokens[i].type==TK_EQ || tokens[i].type==TK_NEQ){
+                        else if(tokens[i].type==TK_EQ || tokens[i].type==TK_NEQ || tokens[i].type==TK_AND){
                                 option=i;
                         }
 
@@ -372,6 +372,10 @@ word_t eval(int p,int q){
 				return val1/val2;
 			case TK_EQ:
 				return val1==val2;
+			case TK_NEQ:
+				return val1!=val2;
+			case TK_AND:
+				return val1&&val2;
 			default:
 				assert(0);
 		
