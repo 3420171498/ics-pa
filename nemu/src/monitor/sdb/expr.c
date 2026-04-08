@@ -127,7 +127,7 @@ static void add_letter(char* substr){
                  }
         }
 //	tokens[nr_token].str[i] = *substr;
-	if((*(substr+1)<'a'||*(substr+1)>'z')||(*(substr+1)<='A' || *(substr+1)>='Z'))
+	if((*(substr+1)<'a'||*(substr+1)>'z')&&(*(substr+1)<'A' || *(substr+1)>'Z'))
 		nr_token++;
 }
 static bool make_token(char *e) {
