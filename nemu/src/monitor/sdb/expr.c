@@ -25,6 +25,7 @@ enum {
   TK_NUMBER,
   TK_HEX,
   TK_LETTER,
+  TK_REG,
   /* TODO: Add more token types */
 
 };
@@ -49,7 +50,7 @@ static struct rule {
   {"[0-9]",TK_NUMBER},	
   {"\\&",'&'},
   {"\\$",'$'},
-  {"[a-zA-Z]",TK_LETTER},
+  {"[a-zA-Z]",TK_REG},
 };
 
 #define NR_REGEX ARRLEN(rules)
@@ -98,32 +99,37 @@ static int add_number(char* substr){
 	if(nr_token==MAX_TOKEN)
                 return 0;
   //      tokens[nr_token].type=TK_NUMBER;
-        int i;
+        int i = 0;
+	while((*substr>='0' && *substr<='9')|| *substr=='x' || *substr=='X'){
+		tokens[nr_token].str[i] = *substr;
+		++i;
+		++substr;
+	}
+	/*
         for(i = 0;i<32;++i){
                 if(tokens[nr_token].str[i]=='\0'){
                         tokens[nr_token].str[i]=*substr;
                         break;
                 }
         }
-	if((*(substr+1)<'0'||*(substr+1)>'9')&&*(substr+1)!='x' && *(substr+1)!='X')
-		nr_token++;
+//	if((*(substr+1)<'0'||*(substr+1)>'9')&&*(substr+1)!='x' && *(substr+1)!='X')
+*/		nr_token++;
         return 0;
 
 }
 static void add_letter(char* substr){
-	if(tokens[nr_token].str[0] != '$'){
-		printf("error expr\n");
-		return;
-	}
-	int i = 1;
+	int i = 0;
 	while((*substr >='a' && *substr<='z') ||( *substr>='A' && *substr<='Z'))
 	{
 		tokens[nr_token].str[i] = *substr;
 		i++;
 		substr++;
 	}
-	nr_token++;
-	
+	bool success = true;
+	word_t ret = isa_reg_str2val(&tokens[nr_token].str[0],&success);
+	char str[32];
+	snprintf(str,sizeof(str),"%d",ret);
+	add_number(str);
 }
 static bool make_token(char *e) {
   int position = 0;
@@ -181,22 +187,18 @@ static bool make_token(char *e) {
                         add_symbol(substr_start);
                         break;	
 		case '$':
-			tokens[nr_token].type='$';
-			tokens[nr_token].str[0]=*substr_start;
+			tokens[nr_token].type=TK_REG;
+			add_letter(substr_start);
 			break;
 		case TK_NUMBER:
 			tokens[nr_token].type=TK_NUMBER;
 			add_number(substr_start);
 			break;
-		case TK_LETTER:
-			if(tokens[nr_token].type==TK_NUMBER){
+		case TK_HEX:
 				tokens[nr_token].type=TK_HEX;
 				add_number(substr_start);
-				break;
-			}
 			//reg
-			tokens[nr_token].type=TK_LETTER;
-			add_letter(substr_start);
+		//	tokens[nr_token].type=TK_LETTER;
 			break;
 
           default: //添加到token数组
@@ -301,6 +303,8 @@ word_t eval(int p,int q){
 		int option= confirm_main_opreator(p,q);
 		if(option == -1){
 			//bad expression...
+			printf("bad option please check again\n");
+			exit(-1);
 		}
 		int val1=eval(p,option-1);
 		int val2=eval(option+1,q);
@@ -328,7 +332,7 @@ word_t expr(char *e, bool *success) {
 /*  for(int i = 0;i<32;++i){
 		printf("tokens[%d].str=%s\n",i,tokens[i].str);
   }*/
-
+  
   return eval(0,nr_token-1);
 }
 
