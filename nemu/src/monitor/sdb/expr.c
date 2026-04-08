@@ -23,7 +23,8 @@
 enum {
   TK_NOTYPE = 256, TK_EQ,
   TK_NUMBER,
-  TK_HEX
+  TK_HEX,
+  TK_LETTER,
   /* TODO: Add more token types */
 
 };
@@ -45,8 +46,9 @@ static struct rule {
   {"\\(",'('},
   {"\\)",')'},
   {"==", TK_EQ},        // equal
-  {"[0-9]",TK_NUMBER},
-  {"[xX]",TK_HEX},	
+  {"[0-9]",TK_NUMBER},	
+  {"\\&",'&'},
+  {"[a-zA-Z]",TK_LETTER},
 };
 
 #define NR_REGEX ARRLEN(rules)
@@ -107,6 +109,21 @@ static int add_number(char* substr){
         return 0;
 
 }
+static void add_letter(char* substr){
+	if(tokens[nr_token].str[0] != '&'){
+		printf("error expr\n");
+		return;
+	}
+	int i = 1;
+	while((*substr >='a' && *substr<='z') ||( *substr>='A' && *substr<='Z'))
+	{
+		tokens[nr_token].str[i] = *substr;
+		i++;
+		substr++;
+	}
+	nr_token++;
+	
+}
 static bool make_token(char *e) {
   int position = 0;
   int i;
@@ -162,13 +179,23 @@ static bool make_token(char *e) {
 			tokens[nr_token].type=')';
                         add_symbol(substr_start);
                         break;	
+		case '&':
+			tokens[nr_token].type='&';
+			tokens[nr_token].str[0]=*substr_start;
+			break;
 		case TK_NUMBER:
 			tokens[nr_token].type=TK_NUMBER;
 			add_number(substr_start);
 			break;
-		case TK_HEX:
-			tokens[nr_token].type=TK_HEX;
-			add_number(substr_start);
+		case TK_LETTER:
+			if(tokens[nr_token].type==TK_NUMBER){
+				tokens[nr_token].type=TK_HEX;
+				add_number(substr_start);
+				break;
+			}
+			//reg
+			tokens[nr_token].type=TK_LETTER;
+			add_letter(substr_start);
 			break;
 
           default: //添加到token数组
