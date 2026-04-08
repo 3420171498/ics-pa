@@ -120,25 +120,15 @@ static int add_number(char* substr){
 }
 static void add_letter(char* substr){
 	int i = 0;
-	printf("%s\n",substr++);
-	while((*substr >='a' && *substr<='z') ||( *substr>='A' && *substr<='Z'))
-	{
-		tokens[nr_token].str[i] = *substr;
-		i++;
-		substr++;
-	}
-	bool success = true;
-	uint32_t ret = isa_reg_str2val(tokens[nr_token].str,&success);
-	printf("isa ret = %u\n reg=%s",ret,tokens[nr_token].str);
-	char str[32];
-	snprintf(str,sizeof(str),"%u",ret);
-	i = 0;
-	while(str[i]!='\0'){
-		tokens[nr_token].str[i]=str[i];
-		++i;
-	}
-	tokens[nr_token].str[i] = '\0';
-	nr_token++;
+	for(i = 0;i<32;++i){
+                 if(tokens[nr_token].str[i]=='\0'){
+                         tokens[nr_token].str[i]=*substr;
+                         break;
+                 }
+        }
+//	tokens[nr_token].str[i] = *substr;
+	if((*(substr+1)<'a'||*(substr+1)>'z')||(*(substr+1)<='A' || *(substr+1)>='Z'))
+		nr_token++;
 }
 static bool make_token(char *e) {
   int position = 0;
@@ -197,17 +187,19 @@ static bool make_token(char *e) {
                         break;	
 		case '$':
 			tokens[nr_token].type=TK_REG;
-			add_letter(substr_start);
 			break;
 		case TK_NUMBER:
 			tokens[nr_token].type=TK_NUMBER;
 			add_number(substr_start);
 			break;
 		case TK_HEX:
+			if(tokens[nr_token].type==TK_NUMBER){
 				tokens[nr_token].type=TK_HEX;
 				add_number(substr_start);
+			}
 			//reg
 		//	tokens[nr_token].type=TK_LETTER;
+			add_letter(substr_start);
 			break;
 
           default: //添加到token数组
@@ -296,12 +288,28 @@ static int confirm_main_opreator(int p,int q){
                 }
 		return option;
 }
+void getreg_value(){
+	bool success = true;
+        uint32_t ret = isa_reg_str2val(tokens[nr_token].str,&success);
+        printf("isa ret = %u\n reg=%s",ret,tokens[nr_token].str);
+        char str[32];
+        snprintf(str,sizeof(str),"%u",ret);
+        int i = 0;
+        while(str[i]!='\0'){
+                tokens[nr_token].str[i]=str[i];
+                ++i;
+        }
+        tokens[nr_token].str[i] = '\0';
+}
 word_t eval(int p,int q){
 	if(p>q){
 		printf("bad expression please check again\n");
 		exit(-1);
 	}
 	else if(p == q){
+		if(tokens[p].type==TK_REG){
+			getreg_value();
+		}
 		return strtol(tokens[p].str,NULL,0);
 	}
 	else if(check_parenthesis(p,q)==true){
