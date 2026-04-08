@@ -41,9 +41,21 @@ void isa_reg_display(char* args) {
 	}
 }
 
-word_t isa_reg_str2val(const char *s, bool *success) {
-	printf("s=%s",s);
- 	isa_reg_display((char*)s);
-	*success=true;	
-       	return 0;
+word_t isa_reg_str2val(const char *args, bool *success) {
+	if(args==NULL){
+           printf("please write register name\n");
+	   return -1;
+        }
+        else if(!strcmp(args,"pc")){
+           return cpu.pc;
+        }
+        else{
+          for(int i =0;i<32;++i){
+                if(!strcmp(args,regs[i])){
+                    return cpu.gpr[i];
+                }
+          }
+          printf("wrong register name,please again\n");
+          return -1;
+	}
 }
