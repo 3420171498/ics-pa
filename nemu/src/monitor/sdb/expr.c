@@ -272,6 +272,7 @@ static int confirm_main_opreator(int p,int q){
                         }
 
 	}
+	if(option == -1){
 	 for(int i = p;i<=q;++i){
                         if(tokens[i].type=='('){
 				for(int j = i;j<=q;++j){
@@ -296,6 +297,7 @@ static int confirm_main_opreator(int p,int q){
 				option=i;
 			}*/
                 }
+	}
                 if(option==-1){
                         for(int i = p;i<=q;++i){
 				if(tokens[i].type=='('){
