@@ -21,7 +21,7 @@
 #include <regex.h>
 
 enum {
-  TK_NOTYPE = 256, TK_EQ,
+  TK_NOTYPE = 256, TK_EQ,TK_NEQ,TK_AND,
   TK_NUMBER,
   TK_HEX,
   TK_LETTER,
@@ -46,9 +46,10 @@ static struct rule {
   {"\\/",'/'},
   {"\\(",'('},
   {"\\)",')'},
-  {"==", TK_EQ},        // equal
+  {"==", TK_EQ},
+  {"!=",TK_NEQ},  // equal
+  {"&&",TK_AND},
   {"[0-9]",TK_NUMBER},	
-  {"\\&",'&'},
   {"\\$",'$'},
   {"[a-zA-Z]",TK_REG},
 };
@@ -201,6 +202,9 @@ static bool make_token(char *e) {
 			//reg
 		//	tokens[nr_token].type=TK_LETTER;
 			add_letter(substr_start);
+			break;
+		case TK_EQ:
+			printf("tk-eq\n");
 			break;
 
           default: //添加到token数组
