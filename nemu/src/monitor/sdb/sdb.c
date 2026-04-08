@@ -94,9 +94,12 @@ static int cmd_x(char* args){
 	return 0;
 }
 static int cmd_p(char* args){
-	bool success;
+	bool success = true;
        uint32_t ret =  expr(args,&success);
-       printf("%u\n",ret);
+       if(!success)
+	       return -1;
+       else
+	       printf("%d\n",ret);
        return 0;
 
 }
