@@ -127,8 +127,8 @@ static void add_letter(char* substr){
 		substr++;
 	}
 	bool success = true;
-	word_t ret = isa_reg_str2val(&tokens[nr_token].str[0],&success);
-	printf("isa ret = %d\n",ret);
+	word_t ret = isa_reg_str2val(tokens[nr_token].str,&success);
+	printf("isa ret = %d\n reg=%s",ret,tokens[nr_token].str);
 	char str[32];
 	snprintf(str,sizeof(str),"%d",ret);
 	add_number(str);
