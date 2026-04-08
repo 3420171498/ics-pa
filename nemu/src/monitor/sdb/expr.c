@@ -291,7 +291,6 @@ static int confirm_main_opreator(int p,int q){
 void getreg_value(int p){
 	bool success = true;
         uint32_t ret = isa_reg_str2val(tokens[p].str,&success);
-        printf("isa ret = %u\n reg=%s",ret,tokens[p].str);
         char str[32];
         snprintf(str,sizeof(str),"%u",ret);
         int i = 0;
