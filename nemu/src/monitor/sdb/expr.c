@@ -206,7 +206,7 @@ static bool make_token(char *e) {
 		case TK_EQ:
 			tokens[nr_token].type=TK_EQ;
 			tokens[nr_token].str[0]=*substr_start;
-			tokens[nr_token].str[1]=*substr_start;
+			tokens[nr_token++].str[1]=*substr_start;
 			break;
 
           default: //添加到token数组
