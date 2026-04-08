@@ -48,6 +48,7 @@ static struct rule {
   {"==", TK_EQ},        // equal
   {"[0-9]",TK_NUMBER},	
   {"\\&",'&'},
+  {"\\$",'$'},
   {"[a-zA-Z]",TK_LETTER},
 };
 
@@ -110,7 +111,7 @@ static int add_number(char* substr){
 
 }
 static void add_letter(char* substr){
-	if(tokens[nr_token].str[0] != '&'){
+	if(tokens[nr_token].str[0] != '$'){
 		printf("error expr\n");
 		return;
 	}
@@ -179,8 +180,8 @@ static bool make_token(char *e) {
 			tokens[nr_token].type=')';
                         add_symbol(substr_start);
                         break;	
-		case '&':
-			tokens[nr_token].type='&';
+		case '$':
+			tokens[nr_token].type='$';
 			tokens[nr_token].str[0]=*substr_start;
 			break;
 		case TK_NUMBER:
