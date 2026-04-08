@@ -132,10 +132,12 @@ static void add_letter(char* substr){
 	printf("isa ret = %u\n reg=%s",ret,tokens[nr_token].str);
 	char str[32];
 	snprintf(str,sizeof(str),"%u",ret);
-	while(i<=32){
+	i = 0;
+	while(str[i]!='\0'){
 		tokens[nr_token].str[i]=str[i];
 		++i;
 	}
+	tokens[nr_token].str[i] = '\0';
 	nr_token++;
 }
 static bool make_token(char *e) {
