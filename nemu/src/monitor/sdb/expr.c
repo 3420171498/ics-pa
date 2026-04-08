@@ -196,6 +196,7 @@ static bool make_token(char *e) {
 			if(tokens[nr_token].type==TK_NUMBER){
 				tokens[nr_token].type=TK_HEX;
 				add_number(substr_start);
+				break;
 			}
 			//reg
 		//	tokens[nr_token].type=TK_LETTER;
