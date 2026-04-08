@@ -249,7 +249,29 @@ static int check_parenthesis(int p,int q){
 static int confirm_main_opreator(int p,int q){
 	int option = -1;
 	int balance = 0;
+	
+	for(int i = p;i<=q;++i){
+		if(tokens[i].type=='('){
+                                for(int j = i;j<=q;++j){
+                                        if(tokens[j].type=='('){
+                                                balance++;
+                                        }
+                                        else if(tokens[j].type==')'){
+                                                balance--;
+                                        }
+                                        if(balance == 0){ 
+                                                i = j;
+                                                break;
+                                        }
+                                //      TODO();
+                                //      (2)/1*7-8+(3-9-7-7)
+                                }
+                        }
+                        else if(tokens[i].type==TK_EQ || tokens[i].type==TK_NEQ){
+                                option=i;
+                        }
 
+	}
 	 for(int i = p;i<=q;++i){
                         if(tokens[i].type=='('){
 				for(int j = i;j<=q;++j){
@@ -270,10 +292,10 @@ static int confirm_main_opreator(int p,int q){
 			else if(tokens[i].type=='+' || tokens[i].type=='-'){
                                 option=i;
                         }
-			else if(tokens[i].type=='*' || tokens[i].type=='/'){
+		/*	else if(tokens[i].type=='*' || tokens[i].type=='/'){
 				option=i;
-			}
-                }/*
+			}*/
+                }
                 if(option==-1){
                         for(int i = p;i<=q;++i){
 				if(tokens[i].type=='('){
@@ -296,7 +318,7 @@ static int confirm_main_opreator(int p,int q){
                                          option=i;
                                 }
                         }
-                }*/
+                }
 		return option;
 }
 void getreg_value(int p){
