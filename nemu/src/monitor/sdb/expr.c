@@ -288,18 +288,18 @@ static int confirm_main_opreator(int p,int q){
                 }
 		return option;
 }
-void getreg_value(){
+void getreg_value(int p){
 	bool success = true;
-        uint32_t ret = isa_reg_str2val(tokens[nr_token].str,&success);
-        printf("isa ret = %u\n reg=%s",ret,tokens[nr_token].str);
+        uint32_t ret = isa_reg_str2val(tokens[p].str,&success);
+        printf("isa ret = %u\n reg=%s",ret,tokens[p].str);
         char str[32];
         snprintf(str,sizeof(str),"%u",ret);
         int i = 0;
         while(str[i]!='\0'){
-                tokens[nr_token].str[i]=str[i];
+                tokens[p].str[i]=str[i];
                 ++i;
         }
-        tokens[nr_token].str[i] = '\0';
+        tokens[p].str[i] = '\0';
 }
 word_t eval(int p,int q){
 	if(p>q){
@@ -308,7 +308,7 @@ word_t eval(int p,int q){
 	}
 	else if(p == q){
 		if(tokens[p].type==TK_REG){
-			getreg_value();
+			getreg_value(p);
 		}
 		return strtol(tokens[p].str,NULL,0);
 	}
