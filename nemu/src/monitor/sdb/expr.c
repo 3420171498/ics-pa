@@ -19,7 +19,7 @@
  * Type 'man regex' for more information about POSIX regex functions.
  */
 #include <regex.h>
-
+#include "../../../../include/memory/paddr.h"
 enum {
   TK_NOTYPE = 256, TK_EQ,TK_NEQ,TK_AND,
   TK_NUMBER,
@@ -307,6 +307,31 @@ static int confirm_main_opreator(int p,int q){
                                 }
                         }
                 }
+		if(option == -1){
+			for(int i = p;i<=q;++i){
+                                if(tokens[i].type=='('){
+                                for(int j = i;j<=q;++j){
+                                        if(tokens[j].type=='('){
+                                                balance++;
+                                        }
+                                        else if(tokens[j].type==')'){
+                                                balance--;
+                                        }
+                                        if(balance == 0){
+                                                i = j;
+                                                break;
+                                        }
+                                      // else
+                                        //       TODO();
+                                        }
+                                }
+                                else if(tokens[i].type==TK_DEREF){
+                                         option=i;
+                                }
+                        }
+
+		}
+
 		return option;
 }
 void getreg_value(int p){
@@ -343,7 +368,8 @@ word_t eval(int p,int q){
 			printf("bad option please check again\n");
 			exit(-1);
 		}
-		int val1=eval(p,option-1);
+		int val1=0;
+		if(tokens[option].type != TK_DEREF)val1=eval(p,option-1);
 		int val2=eval(option+1,q);
 		switch(tokens[option].type){
 			case '+':
@@ -360,6 +386,8 @@ word_t eval(int p,int q){
 				return val1!=val2;
 			case TK_AND:
 				return val1&&val2;
+			case TK_DEREF:
+				return paddr_read(val2,4);
 			default:
 				assert(0);
 		
@@ -380,6 +408,7 @@ word_t expr(char *e, bool *success) {
   if (tokens[i].type == '*' && (i == 0 || tokens[i - 1].type == '+' || tokens[i-1].type=='-'||
 			  tokens[i-1].type=='*' || tokens[i-1].type=='/' || tokens[i-1].type=='(')) {
     tokens[i].type = TK_DEREF;
+    
   }
 }
   
