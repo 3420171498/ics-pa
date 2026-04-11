@@ -60,7 +60,7 @@ WP* new_wp(uint32_t addr){
 	for(i = 0;i<NR_WP;i++){
 	    if(!free_->isHead){
 		WP* temp = head;
-		while(!temp->isHead){temp = temp->next;}
+		while(temp->isHead){temp = temp->next;}
 		temp->next = free_;
 	        temp->next->addr = addr;
 		temp->next->data = (uint32_t)paddr_read(addr,4);
