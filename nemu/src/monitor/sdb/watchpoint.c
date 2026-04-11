@@ -47,6 +47,7 @@ WP* new_wp(uint32_t addr){
 		head = free_;
 		head->addr = addr;
 		head->data = (uint32_t)paddr_read(addr,4);
+		free_=free_->next;
 		return head;
 	}
 	int i;
@@ -63,6 +64,5 @@ WP* new_wp(uint32_t addr){
 	//没有空闲
 	printf("wp_pool is empty\n");
 	assert(0);
-
 }
 
