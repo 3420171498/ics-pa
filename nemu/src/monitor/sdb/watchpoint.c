@@ -52,7 +52,7 @@ WP* new_wp(uint32_t addr){
 		head->addr = addr;
 		head->data = (uint32_t)paddr_read(addr,4);
 		head->isHead = true;
-		free_->next = free_->next->next;
+		free_ = free_->next;
 		head->next = NULL;
 		return head;
 	}
@@ -61,12 +61,12 @@ WP* new_wp(uint32_t addr){
 	    if(!free_->isHead){
 		WP* temp = head;
 		while(!temp->isHead){temp = temp->next;}
-		temp->next = free_->next;
+		temp->next = free_;
 	        temp->next->addr = addr;
 		temp->next->data = (uint32_t)paddr_read(addr,4);
 		temp->next->isHead = true;
 		temp->next->next = NULL;
-		if(i != NR_WP-1)free_->next = free_->next->next;
+		if(i != NR_WP-1)free_ = free_->next;
 		return temp->next;	
 	    }
 	}
