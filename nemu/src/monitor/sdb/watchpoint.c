@@ -80,15 +80,15 @@ void free_wp(int NO){
 		free_ = head;
 		head = NULL;
 	}
-	while(temp->next!=NULL && temp->next->NO != NO){
+	while(temp!=NULL && temp->NO != NO){
 		temp = temp->next;
 	}
-	if(temp->next == NULL){
+	if(temp == NULL){
 		printf("not the NO please chack again\n");
 		assert(0);
 	}
-	WP* temp2 = temp->next->next;
-	temp->next->next = free_;
+	WP* temp2 = temp->next;
+	temp->next = free_;
 	free_ = temp->next;
-	temp->next = temp2;
+	temp = temp2;
 }
