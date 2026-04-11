@@ -92,6 +92,7 @@ static int cmd_x(char* args){
 	return 0;
 }
 static int cmd_p(char* args){
+	assert(args);
 	bool success = true;
        uint32_t ret =  expr(args,&success);
        if(!success)
