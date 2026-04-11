@@ -45,7 +45,8 @@ void init_wp_pool() {
 WP* new_wp(uint32_t addr){
 	if(head == NULL){
 		head = free_;
-		free_ = free_->next;
+		head->addr = addr;
+		head->data = (uint32_t)paddr_read(addr,4);
 		return head;
 	}
 	int i;
@@ -54,6 +55,8 @@ WP* new_wp(uint32_t addr){
 		WP* temp = head;
 		while(temp->next != NULL){temp = temp->next;}
 		temp->next = free_;
+	        temp->next->addr = addr;
+		temp->next->data = (uint32_t)paddr_read(addr,4);
 		return temp->next;	
 	    }
 	}
