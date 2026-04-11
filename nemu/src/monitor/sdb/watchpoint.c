@@ -58,6 +58,7 @@ WP* new_wp(uint32_t addr){
 		temp->next = free_;
 	        temp->next->addr = addr;
 		temp->next->data = (uint32_t)paddr_read(addr,4);
+		free_=free_->next;
 		return temp->next;	
 	    }
 	}
