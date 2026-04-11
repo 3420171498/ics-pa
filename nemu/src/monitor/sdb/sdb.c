@@ -22,7 +22,6 @@
 //#include "reg.h"
 #include <regex.h>
 static int is_batch_mode = false;
-
 void init_regex();
 void init_wp_pool();
 /* We use the `readline' library to provide more flexibility to read from stdin. */
@@ -103,6 +102,13 @@ static int cmd_p(char* args){
        return 0;
 
 }
+static int cmd_w(char* args){
+	assert(args);
+	uint32_t addr = (uint32_t)strtol(args,NULL,0);
+	WP* newWp = new_wp(addr);
+	printf("Watchpoint: %d,address: %x",newWp->NO,newWp->addr);
+	return 0;
+}
 static struct {
   const char *name;
   const char *description;
@@ -115,6 +121,7 @@ static struct {
   {"info","info r OR info w",cmd_info},
   {"x","x N expr",cmd_x},
   {"p","compute expr value",cmd_p},
+  {"w","set a watchpoint",cmd_w},
   /* TODO: Add more commands */
 
 };

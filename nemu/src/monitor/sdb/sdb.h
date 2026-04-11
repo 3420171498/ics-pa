@@ -17,7 +17,16 @@
 #define __SDB_H__
 
 #include <common.h>
+typedef struct watchpoint {
+  int NO;
+  struct watchpoint *next;
+  uint32_t addr;
+  uint32_t data;
+  bool isHead;
+  /* TODO: Add more members if necessary */
 
+} WP;
 word_t expr(char *e, bool *success);
+WP* new_wp(uint32_t addr);
 
 #endif

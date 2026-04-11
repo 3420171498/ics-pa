@@ -16,14 +16,15 @@
 #include "sdb.h"
 
 #define NR_WP 32
-
+/*
 typedef struct watchpoint {
   int NO;
   struct watchpoint *next;
-
-  /* TODO: Add more members if necessary */
-
-} WP;
+  uint32_t addr;
+  uint32_t data;
+  bool isHead;
+  */ /* TODO: Add more members if necessary 
+} WP;*/
 
 static WP wp_pool[NR_WP] = {};
 static WP *head = NULL, *free_ = NULL;
@@ -33,6 +34,7 @@ void init_wp_pool() {
   for (i = 0; i < NR_WP; i ++) {
     wp_pool[i].NO = i;
     wp_pool[i].next = (i == NR_WP - 1 ? NULL : &wp_pool[i + 1]);
+    wp_pool[i].isHead = false;
   }
 
   head = NULL;
@@ -40,4 +42,24 @@ void init_wp_pool() {
 }
 
 /* TODO: Implement the functionality of watchpoint */
+WP* new_wp(uint32_t addr){
+	if(head == NULL){
+		head = free_;
+		free_ = free_->next;
+		return head;
+	}
+	int i;
+	for(i = 0;i<NR_WP;i++){
+	    if(!free_->isHead){
+		WP* temp = head;
+		while(temp->next != NULL){temp = temp->next;}
+		temp->next = free_;
+		return temp->next;	
+	    }
+	}
+	//没有空闲
+	printf("wp_pool is empty\n");
+	assert(0);
+
+}
 
