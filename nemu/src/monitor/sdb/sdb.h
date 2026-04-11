@@ -15,7 +15,7 @@
 
 #ifndef __SDB_H__
 #define __SDB_H__
-
+#include "../../../include/memory/paddr.h"
 #include <common.h>
 typedef struct watchpoint {
   int NO;
