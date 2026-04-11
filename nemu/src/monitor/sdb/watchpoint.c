@@ -47,6 +47,7 @@ WP* new_wp(uint32_t addr){
 		head = free_;
 		head->addr = addr;
 		head->data = (uint32_t)paddr_read(addr,4);
+		head->isHead = true;
 		free_=free_->next;
 		return head;
 	}
@@ -58,6 +59,7 @@ WP* new_wp(uint32_t addr){
 		temp->next = free_;
 	        temp->next->addr = addr;
 		temp->next->data = (uint32_t)paddr_read(addr,4);
+		temp->next->isHead = true;
 		free_=free_->next;
 		return temp->next;	
 	    }
