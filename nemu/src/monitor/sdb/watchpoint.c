@@ -79,6 +79,7 @@ void free_wp(int NO){
 		head->next = free_;
 		free_ = head;
 		head = NULL;
+		return;
 	}
 	while(temp!=NULL && temp->NO != NO){
 		temp = temp->next;
