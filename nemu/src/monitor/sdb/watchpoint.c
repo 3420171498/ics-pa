@@ -73,4 +73,17 @@ WP* new_wp(uint32_t addr){
 	}
 	return NULL;
 }
-
+void free_wp(int NO){
+	WP* temp = head;
+	while(temp!=NULL && temp->next->NO != NO){
+		temp = temp->next;
+	}
+	if(temp == NULL){
+		printf("not the NO please chack again\n");
+		assert(0);
+	}
+	WP* temp2 = temp->next->next;
+	temp->next->next = free_;
+	free_ = temp->next;
+	temp->next = temp2;
+}
