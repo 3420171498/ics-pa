@@ -109,6 +109,12 @@ static int cmd_w(char* args){
 	printf("Watchpoint: %d,address: %x\n",newWp->NO,newWp->addr);
 	return 0;
 }
+static int cmd_d(char* args){
+	assert(args);
+	int NO = (int)strtol(args,NULL,0);
+	free_wp(NO);
+	return 0;
+}
 static struct {
   const char *name;
   const char *description;
@@ -122,6 +128,7 @@ static struct {
   {"x","x N expr",cmd_x},
   {"p","compute expr value",cmd_p},
   {"w","set a watchpoint",cmd_w},
+  {"d","delete a watchpoint",cmd_d},
   /* TODO: Add more commands */
 
 };

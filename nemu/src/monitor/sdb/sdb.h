@@ -28,5 +28,5 @@ typedef struct watchpoint {
 } WP;
 word_t expr(char *e, bool *success);
 WP* new_wp(uint32_t addr);
-
+void free_wp(int NO);
 #endif
