@@ -75,6 +75,11 @@ WP* new_wp(uint32_t addr){
 }
 void free_wp(int NO){
 	WP* temp = head;
+	if(head->NO == NO){
+		head->next = free_;
+		free_ = head;
+		head = NULL;
+	}
 	while(temp->next!=NULL && temp->next->NO != NO){
 		temp = temp->next;
 	}
