@@ -75,10 +75,10 @@ WP* new_wp(uint32_t addr){
 }
 void free_wp(int NO){
 	WP* temp = head;
-	while(temp!=NULL && temp->next->NO != NO){
+	while(temp->next!=NULL && temp->next->NO != NO){
 		temp = temp->next;
 	}
-	if(temp == NULL){
+	if(temp->next == NULL){
 		printf("not the NO please chack again\n");
 		assert(0);
 	}
