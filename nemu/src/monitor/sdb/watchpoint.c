@@ -43,6 +43,7 @@ void init_wp_pool() {
 
 /* TODO: Implement the functionality of watchpoint */
 WP* new_wp(uint32_t addr){
+	/*
 	if(free_ == NULL){
 		printf("wp_pool is empty\n");
 		assert(0);
@@ -70,26 +71,30 @@ WP* new_wp(uint32_t addr){
 		temp->next->next = NULL;
 		return temp->next;	
 	    }
+	}*/
+	int i;
+	WP* temp = free_;
+	for(i = 0;i<NR_WP;i++){
+		if(!temp->isHead){
+               		temp->addr = addr;
+               		temp->data = (uint32_t)paddr_read(addr,4);
+                	temp->isHead = true;
+			return temp;
+		}else 
+			temp = temp->next;
+	
 	}
 	return NULL;
 }
 void free_wp(int NO){
-	WP* temp = head;
-	if(head->NO == NO){
-		head->next = free_;
-		free_ = head;
-		head = temp->next;
-		return;
+	int i;
+	WP* temp = free_;
+	for(i = 0;i<NR_WP;++i){
+		if(temp->NO == NO){
+			temp->isHead = false;
+			return;
+		}
 	}
-	while(temp!=NULL && temp->NO != NO){
-		temp = temp->next;
-	}
-	if(temp == NULL){
-		printf("not the NO please chack again\n");
-		assert(0);
-	}
-	WP* temp2 = temp->next;
-	temp->next = free_;
-	free_ = temp->next;
-	temp = temp2;
+	printf("not NO please check again\n");
+	return;
 }
