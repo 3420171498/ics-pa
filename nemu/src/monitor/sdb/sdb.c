@@ -106,12 +106,13 @@ static int cmd_w(char* args){
 	assert(args);
 	uint32_t addr = (uint32_t)strtol(args,NULL,0);
 	WP* newWp = new_wp(addr);
+	if(newWp == NULL)return 0;
 	printf("Watchpoint: %d,address: %x\n",newWp->NO,newWp->addr);
 	return 0;
 }
 static int cmd_d(char* args){
 	assert(args);
-	int NO = (int)strtol(args,NULL,0);
+	uint32_t NO = (uint32_t)strtol(args,NULL,0);
 	free_wp(NO);
 	return 0;
 }

@@ -84,6 +84,7 @@ WP* new_wp(uint32_t addr){
 			temp = temp->next;
 	
 	}
+	printf("wp_pool is empty\n");
 	return NULL;
 }
 void free_wp(int NO){
