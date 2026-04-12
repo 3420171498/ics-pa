@@ -112,7 +112,7 @@ static int cmd_w(char* args){
 }
 static int cmd_d(char* args){
 	assert(args);
-	uint32_t NO = (uint32_t)strtol(args,NULL,0);
+	int NO = (int)strtol(args,NULL,0);
 	free_wp(NO);
 	return 0;
 }

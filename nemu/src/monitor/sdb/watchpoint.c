@@ -95,6 +95,7 @@ void free_wp(int NO){
 			temp->isHead = false;
 			return;
 		}
+		temp=temp->next;
 	}
 	printf("not NO please check again\n");
 	return;
