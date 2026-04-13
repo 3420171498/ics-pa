@@ -67,8 +67,8 @@ WP* new_wp(char* expr){
 			wp_pool[i].expr=expr;
 			wp_pool[i].isHead=true;
 			wp_pool[i].next=NULL;
-			temp = &wp_pool[i];
-			return temp;			
+			temp->next = &wp_pool[i];
+			return temp->next;			
 		}
 	}
 	return NULL;
