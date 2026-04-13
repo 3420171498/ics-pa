@@ -105,7 +105,10 @@ static int cmd_p(char* args){
 static int cmd_w(char* args){
 	assert(args);
 	WP* newWp = new_wp(args);
-	if(newWp == NULL)return 0;
+	if(newWp == NULL){
+		printf("no free WP, please free later again\n");
+		return 0;	
+	}
 	if(newWp->type == HW_WATCHPOINT)
 	printf("HW_WATCHPOINT: %d: %s\n",newWp->NO,newWp->expr);
 	else
