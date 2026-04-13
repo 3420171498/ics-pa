@@ -78,6 +78,7 @@ void free_wp(int NO){
 		head->isHead = false;
 		wp_pool[head->NO] = *head;
 		head = head->next;
+		return;
 	}
 	WP* temp = head;
 	WP* prev = temp;
