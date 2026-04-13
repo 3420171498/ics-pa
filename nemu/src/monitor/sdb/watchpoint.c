@@ -46,6 +46,7 @@ void isa_watchpoint_display(){
 	printf("Num     Type           Address    What\n");
 	while(temp->next!=NULL){
 		printf("%d     %d           %x    %s\n",temp->NO,temp->type,temp->addr,temp->expr);
+		temp=temp->next;
 	}
 }
 /* TODO: Implement the functionality of watchpoint */

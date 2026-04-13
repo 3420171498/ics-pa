@@ -35,4 +35,5 @@ int type;
 word_t expr(char *e, bool *success);
 WP* new_wp(char* expr);
 void free_wp(int NO);
+void isa_watchpoint_display();
 #endif
