@@ -88,12 +88,12 @@ void free_wp(int NO){
 			temp->isHead = false;
 			wp_pool[NO] = *temp;
 			prev->next = temp->next;
-			printf("delete %d\n",temp->NO);		
+			printf("delete %d\n",temp->NO);	
+			return;	
 		}
 		prev = temp;
 		temp=temp->next;
 	}
-	temp=temp->next;
 	printf("not NO please check again\n");
 	return;
 }
