@@ -56,7 +56,7 @@ WP* new_wp(char* expr_){
 		head = &wp_pool[0];
 		head->next = NULL;
 		head->isHead = true;
-		head->expr=expr_;
+		strcpy(head->expr,expr_);
 		return head;
 	}
 	WP* temp = head;
@@ -67,7 +67,7 @@ WP* new_wp(char* expr_){
 			bool success = true;
 			wp_pool[i].data=expr(expr_,&success);
 			if(success == false)return NULL;
-			wp_pool[i].expr=expr_;
+			strcpy(wp_pool[i].expr,expr_);
 			wp_pool[i].isHead=true;
 			wp_pool[i].next=NULL;
 			wp_pool[i].type = strchr(temp->expr, '$')==NULL?WATCHPOINT:HW_WATCHPOINT;

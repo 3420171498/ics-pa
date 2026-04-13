@@ -25,7 +25,7 @@ typedef struct watchpoint {
   int NO;
   struct watchpoint *next;
 int type;
-  char* expr;
+  char  expr[10240];
   uint32_t addr;
   uint32_t data;
   bool isHead;
