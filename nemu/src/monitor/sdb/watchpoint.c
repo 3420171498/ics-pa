@@ -74,16 +74,21 @@ WP* new_wp(char* expr){
 	return NULL;
 }
 void free_wp(int NO){
-	int i;
-	WP* temp = free_;
-	for(i = 0;i<NR_WP;++i){
-		if(temp->NO == NO){
-			temp->isHead = false;
+	if(head->NO == NO){
+		head->isHead = false;
+		wp_pool[head->NO] = *head;
+		head = head->next;
+	}
+	WP* temp = head;
 
-			return;
+	while(temp!=NULL){
+		if(temp->NO == NO){
+			
 		}
 		temp=temp->next;
+		return;
 	}
+	temp=temp->next;
 	printf("not NO please check again\n");
 	return;
 }
