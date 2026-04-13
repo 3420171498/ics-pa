@@ -17,10 +17,10 @@
 #define __SDB_H__
 #include "../../../include/memory/paddr.h"
 #include <common.h>
-typedef enum{
+enum{
 	HW_WATCHPOINT,
 	WATCHPOINT,
-}WP_TYPE;
+};
 typedef struct watchpoint {
   int NO;
   struct watchpoint *next;

@@ -106,7 +106,10 @@ static int cmd_w(char* args){
 	assert(args);
 	WP* newWp = new_wp(args);
 	if(newWp == NULL)return 0;
-	printf("Watchpoint: %d: %s\n",newWp->NO,newWp->expr);
+	if(newWp->type == HW_WATCHPOINT)
+	printf("HW_WATCHPOINT: %d: %s\n",newWp->NO,newWp->expr);
+	else
+	printf("WATCHPOINT: %d: %s\n",newWp->NO,newWp->expr);
 	return 0;
 }
 static int cmd_d(char* args){
