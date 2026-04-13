@@ -84,7 +84,6 @@ void free_wp(int NO){
 	WP* temp = head;
 	WP* prev = temp;
 	while(temp!=NULL){
-		printf("123123123123\n");
 		if(temp->NO == NO){
 			temp->isHead = false;
 			wp_pool[NO] = *temp;
@@ -93,7 +92,6 @@ void free_wp(int NO){
 		}
 		prev = temp;
 		temp=temp->next;
-		return;
 	}
 	temp=temp->next;
 	printf("not NO please check again\n");
