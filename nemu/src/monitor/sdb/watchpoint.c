@@ -57,6 +57,7 @@ WP* new_wp(char* expr){
 			temp->next = NULL;
 			temp->expr = expr;
 			temp->data = 0;
+			temp->isHead = true;
 			return temp;			
 		}
 	}
