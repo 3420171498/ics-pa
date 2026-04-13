@@ -41,7 +41,13 @@ void init_wp_pool() {
   head = NULL;
   free_ = wp_pool;
 }
-
+void isa_watchpoint_display(){
+	WP* temp = head;
+	printf("Num     Type           Address    What\n");
+	while(temp->next!=NULL){
+		printf("%d     %d           %x    %s\n",temp->NO,temp->type,temp->addr,temp->expr);
+	}
+}
 /* TODO: Implement the functionality of watchpoint */
 WP* new_wp(char* expr){
 	if(head == NULL){

@@ -26,6 +26,7 @@ typedef struct watchpoint {
   struct watchpoint *next;
 int type;
   char* expr;
+  uint32_t addr;
   uint32_t data;
   bool isHead;
   /* TODO: Add more members if necessary */
