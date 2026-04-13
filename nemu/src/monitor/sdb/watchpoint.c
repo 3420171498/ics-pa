@@ -113,6 +113,7 @@ void wp_expr(){
 			printf("old data = %d\n new data = %d\n",temp->data,newData);
 			nemu_state.state = NEMU_STOP;
 		}
+		temp=temp->next;
 	}
 
 }
