@@ -78,6 +78,7 @@ void free_wp(int NO){
 		head->isHead = false;
 		wp_pool[head->NO] = *head;
 		head = head->next;
+		printf("delete %d\n",NO);
 		return;
 	}
 	WP* temp = head;
