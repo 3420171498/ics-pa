@@ -51,12 +51,12 @@ void isa_watchpoint_display(){
 	}
 }
 /* TODO: Implement the functionality of watchpoint */
-WP* new_wp(char* expr){
+WP* new_wp(char* expr_){
 	if(head == NULL){
 		head = &wp_pool[0];
 		head->next = NULL;
 		head->isHead = true;
-		head->expr=expr;
+		head->expr=expr_;
 		return head;
 	}
 	WP* temp = head;
@@ -64,9 +64,13 @@ WP* new_wp(char* expr){
 	int i;
 	for(i = 1;i<NR_WP;i++){
 		if(!(wp_pool[i].isHead)){	
-			wp_pool[i].expr=expr;
+			bool success = true;
+			wp_pool[i].data=expr(expr_,&success);
+			if(success == false)return NULL;
+			wp_pool[i].expr=expr_;
 			wp_pool[i].isHead=true;
 			wp_pool[i].next=NULL;
+			wp_pool[i].type = strchr(temp->expr, '$')==NULL?WATCHPOINT:HW_WATCHPOINT;
 			temp->next = &wp_pool[i];
 			return temp->next;			
 		}
@@ -96,4 +100,19 @@ void free_wp(int NO){
 	}
 	printf("not NO please check again\n");
 	return;
+}
+void wp_expr(){
+	WP* temp = head;
+	bool success = true;
+	uint32_t newData = 0;
+	while(temp!=NULL){
+		newData = expr(temp->expr,&success);
+		assert(success);
+		if(newData != temp->data){
+			printf("watchpoint:%d :%s",temp->NO,temp->expr);
+			printf("old data = %d\n new data = %d\n",temp->data,newData);
+			nemu_state.state = NEMU_STOP;
+		}
+	}
+
 }

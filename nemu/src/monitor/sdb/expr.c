@@ -346,10 +346,11 @@ void getreg_value(int p){
         }
         tokens[p].str[i] = '\0';
 }
-word_t eval(int p,int q){
+word_t eval(int p,int q,bool* success){
 	if(p>q){
 		printf("bad expression please check again\n");
-		exit(-1);
+		*success = false;
+		return -1;
 	}
 	else if(p == q){
 		if(tokens[p].type==TK_REG){
@@ -358,7 +359,7 @@ word_t eval(int p,int q){
 		return strtol(tokens[p].str,NULL,0);
 	}
 	else if(check_parenthesis(p,q)==true){
-		return eval(p+1,q-1);
+		return eval(p+1,q-1,success);
 	}
 	else{
 		//确定主运算符
@@ -366,11 +367,12 @@ word_t eval(int p,int q){
 		if(option == -1){
 			//bad expression...
 			printf("bad option please check again\n");
-			exit(-1);
+			*success = false;
+			return -1;
 		}
 		int val1=0;
-		if(tokens[option].type != TK_DEREF)val1=eval(p,option-1);
-		int val2=eval(option+1,q);
+		if(tokens[option].type != TK_DEREF)val1=eval(p,option-1,success);
+		int val2=eval(option+1,q,success);
 		switch(tokens[option].type){
 			case '+':
 				return val1+val2;
@@ -412,7 +414,7 @@ word_t expr(char *e, bool *success) {
   }
 }
   
-  return eval(0,nr_token-1);
+  return eval(0,nr_token-1,success);
 }
 
   /* TODO: Insert codes to evaluate the expression. */
