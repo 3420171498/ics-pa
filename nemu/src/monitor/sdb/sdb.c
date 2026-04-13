@@ -66,6 +66,7 @@ static int cmd_info(char *args)
 	assert(args);
 	if(*args == 'w'){
 		isa_watchpoint_display();
+		return 0;
 	}
 	isa_reg_display(args);
 	return 0;
