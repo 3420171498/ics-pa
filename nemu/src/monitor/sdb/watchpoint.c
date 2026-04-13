@@ -64,11 +64,10 @@ WP* new_wp(char* expr){
 	int i;
 	for(i = 1;i<NR_WP;i++){
 		if(!(wp_pool[i].isHead)){	
-			temp =&wp_pool[i];
-			temp->next = NULL;
-			temp->expr = expr;
-			temp->data = 0;
-			temp->isHead = true;
+			wp_pool[i].expr=expr;
+			wp_pool[i].isHead=true;
+			wp_pool[i].next=NULL;
+			temp = &wp_pool[i];
 			return temp;			
 		}
 	}
