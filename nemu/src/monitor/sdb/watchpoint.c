@@ -80,11 +80,15 @@ void free_wp(int NO){
 		head = head->next;
 	}
 	WP* temp = head;
-
+	WP* prev = temp;
 	while(temp!=NULL){
 		if(temp->NO == NO){
-			
+			temp->isHead = false;
+			wp_pool[NO] = *temp;
+			prev->next = temp->next;
+			printf("delete %d\n",temp->NO);		
 		}
+		prev = temp;
 		temp=temp->next;
 		return;
 	}
