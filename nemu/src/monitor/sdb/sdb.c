@@ -104,10 +104,9 @@ static int cmd_p(char* args){
 }
 static int cmd_w(char* args){
 	assert(args);
-	uint32_t addr = (uint32_t)strtol(args,NULL,0);
-	WP* newWp = new_wp(addr);
+	WP* newWp = new_wp(args);
 	if(newWp == NULL)return 0;
-	printf("Watchpoint: %d,address: %x\n",newWp->NO,newWp->addr);
+	printf("Watchpoint: %d: %s\n",newWp->NO,newWp->expr);
 	return 0;
 }
 static int cmd_d(char* args){

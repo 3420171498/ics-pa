@@ -42,49 +42,24 @@ void init_wp_pool() {
 }
 
 /* TODO: Implement the functionality of watchpoint */
-WP* new_wp(uint32_t addr){
-	/*
-	if(free_ == NULL){
-		printf("wp_pool is empty\n");
-		assert(0);
-	}
+WP* new_wp(char* expr){
 	if(head == NULL){
-		head = free_;
-		head->addr = addr;
-		head->data = (uint32_t)paddr_read(addr,4);
-		head->isHead = true;
-		free_ = free_->next;
+		head = &wp_pool[0];
 		head->next = NULL;
+		head->isHead = true;
 		return head;
 	}
 	int i;
-	for(i = 0;i<NR_WP;i++){
-	    if(!free_->isHead){
-		WP* temp = head;
-		while(temp->isHead){temp = temp->next;}
-		temp->next = free_;
-	        temp->next->addr = addr;
-		temp->next->data = (uint32_t)paddr_read(addr,4);
-		temp->next->isHead = true;
-
-		if(i != NR_WP-1)free_ = free_->next;
-		temp->next->next = NULL;
-		return temp->next;	
-	    }
-	}*/
-	int i;
-	WP* temp = free_;
-	for(i = 0;i<NR_WP;i++){
-		if(!temp->isHead){
-               		temp->addr = addr;
-               		temp->data = (uint32_t)paddr_read(addr,4);
-                	temp->isHead = true;
-			return temp;
-		}else 
-			temp = temp->next;
-	
+	WP* temp = head;
+	for(i = 1;i<NR_WP;i++){
+		if(!(wp_pool[i].isHead)){
+			temp =&wp_pool[i];
+			temp->next = NULL;
+			temp->expr = expr;
+			temp->data = 0;
+			return temp;			
+		}
 	}
-	printf("wp_pool is empty\n");
 	return NULL;
 }
 void free_wp(int NO){
@@ -93,6 +68,7 @@ void free_wp(int NO){
 	for(i = 0;i<NR_WP;++i){
 		if(temp->NO == NO){
 			temp->isHead = false;
+
 			return;
 		}
 		temp=temp->next;

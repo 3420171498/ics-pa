@@ -20,13 +20,13 @@
 typedef struct watchpoint {
   int NO;
   struct watchpoint *next;
-  uint32_t addr;
+  char* expr;
   uint32_t data;
   bool isHead;
   /* TODO: Add more members if necessary */
 
 } WP;
 word_t expr(char *e, bool *success);
-WP* new_wp(uint32_t addr);
+WP* new_wp(char* expr);
 void free_wp(int NO);
 #endif
