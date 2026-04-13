@@ -59,10 +59,11 @@ WP* new_wp(char* expr){
 		head->expr=expr;
 		return head;
 	}
-	int i;
 	WP* temp = head;
+	while(temp->next!=NULL)temp=temp->next;
+	int i;
 	for(i = 1;i<NR_WP;i++){
-		if(!(wp_pool[i].isHead)){
+		if(!(wp_pool[i].isHead)){	
 			temp =&wp_pool[i];
 			temp->next = NULL;
 			temp->expr = expr;
