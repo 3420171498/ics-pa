@@ -103,7 +103,7 @@ static int cmd_p(char* args){
        if(!success)
 	       return -1;
        else
-	       printf("%u\n",ret);
+	       printf("%x\n",ret);
        return 0;
 
 }
