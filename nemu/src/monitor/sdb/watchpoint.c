@@ -53,6 +53,9 @@ void isa_watchpoint_display(){
 /* TODO: Implement the functionality of watchpoint */
 WP* new_wp(char* expr_){
 	if(head == NULL){
+		bool success = true;
+		wp_pool[0].data = expr(expr_,&success);
+		if(!success)return NULL;
 		head = &wp_pool[0];
 		head->next = NULL;
 		head->isHead = true;
