@@ -110,7 +110,7 @@ void wp_expr(){
 		assert(success);
 		if(newData != temp->data){
 			printf("watchpoint:%d :%s\n",temp->NO,temp->expr);
-			printf("old data = %u\n new data = %u\n",temp->data,newData);
+			printf("old data = %x\n new data = %x\n",temp->data,newData);
 			nemu_state.state = NEMU_STOP;
 		}
 		temp=temp->next;
